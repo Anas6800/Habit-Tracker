@@ -209,8 +209,8 @@ export default function ProgressCharts({ habits }: ProgressChartsProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">Progress Overview</h3>
         <div className="bg-gray-100 dark:bg-gray-700 rounded-xl p-1 inline-flex w-max">
-          <button className={`px-3 py-1 rounded-lg text-sm ${range==='7d' ? 'bg-white dark:bg-gray-800 shadow text-blue-600' : 'text-gray-700 dark:text-gray-300'}`} onClick={() => setRange('7d')}>Weekly</button>
-          <button className={`px-3 py-1 rounded-lg text-sm ${range==='4w' ? 'bg-white dark:bg.gray-800 shadow text-blue-600' : 'text-gray-700 dark:text-gray-300'}`} onClick={() => setRange('4w')}>Monthly</button>
+          <button className={`px-3 py-1 rounded-lg text-sm focus:outline-none ${range==='7d' ? 'bg-white dark:bg-gray-800 shadow text-blue-600' : 'text-gray-700 dark:text-gray-300'}`} onClick={() => setRange('7d')}>Weekly</button>
+          <button className={`px-3 py-1 rounded-lg text-sm focus:outline-none ${range==='4w' ? 'bg-white dark:bg.gray-800 shadow text-blue-600' : 'text-gray-700 dark:text-gray-300'}`} onClick={() => setRange('4w')}>Monthly</button>
         </div>
       </div>
 
@@ -242,7 +242,7 @@ export default function ProgressCharts({ habits }: ProgressChartsProps) {
       {!empty && range === '7d' && (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
           <h4 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Last 7 Days (GMT+5)</h4>
-          <ResponsiveContainer width="100%" height={300}>
+          <ResponsiveContainer width="100%" height={300} style={{ outline: 'none' }}>
             <LineChart data={dailySeries}>
               <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
               <XAxis dataKey="day" stroke="#9CA3AF" />
@@ -258,7 +258,7 @@ export default function ProgressCharts({ habits }: ProgressChartsProps) {
       {!empty && range === '4w' && (
         <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
           <h4 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Last 4 Weeks (GMT+5)</h4>
-          <ResponsiveContainer width="100%" height={300}>
+          <ResponsiveContainer width="100%" height={300} style={{ outline: 'none' }}>
             <BarChart data={weeklySeries}>
               <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
               <XAxis dataKey="week" stroke="#9CA3AF" />
@@ -272,9 +272,9 @@ export default function ProgressCharts({ habits }: ProgressChartsProps) {
 
       {/* Overall distribution */}
       {!empty && (
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-sm p-6">
           <h4 className="text-lg font-semibold text-gray-900 dark:text-gray-100 mb-4">Overall Progress Distribution</h4>
-          <ResponsiveContainer width="100%" height={300}>
+          <ResponsiveContainer width="100%" height={300} style={{ outline: 'none' }}>
             <PieChart>
               <Pie data={pieData} cx="50%" cy="50%" labelLine={false} outerRadius={80} dataKey="value" label={({ name, value }) => `${name}: ${value}%`}>
                 {pieData.map((entry, idx) => (
