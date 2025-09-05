@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom beautiful styles */
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen transition-colors duration-300;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+  
+  /* Dark mode body */
+  .dark body {
+    @apply bg-gradient-to-br from-gray-900 via-gray-800 to-black;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20 shadow-xl transition-colors duration-300;
+  }
+  
+  .dark .glass-card {
+    @apply bg-gray-800/80 border-gray-700/20;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+  }
+  
+  .dark .gradient-text {
+    @apply from-blue-400 to-purple-400;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-white/90 hover:bg-white text-gray-700 font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl border border-gray-200 transform hover:-translate-y-0.5 transition-all duration-200;
+  }
+  
+  .dark .btn-secondary {
+    @apply bg-gray-700/90 hover:bg-gray-600 text-gray-200 border-gray-600;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white/80 backdrop-blur-sm;
+  }
+  
+  .dark .input-field {
+    @apply border-gray-600 bg-gray-700/80 text-gray-100 placeholder-gray-400;
+  }
+  
+  .card {
+    @apply glass-card rounded-2xl p-6 hover:shadow-2xl transition-all duration-300;
+  }
+  
+  .tab-button {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-200 hover:bg-white/50;
+  }
+  
+  .dark .tab-button {
+    @apply hover:bg-gray-700/50;
+  }
+  
+  .tab-button.active {
+    @apply bg-white shadow-lg text-blue-600;
+  }
+  
+  .dark .tab-button.active {
+    @apply bg-gray-700 text-blue-400;
+  }
+  
+  .habit-item {
+    @apply glass-card rounded-xl p-4 hover:shadow-lg transition-all duration-200 border-l-4;
+  }
+  
+  .dark .habit-item {
+    @apply border-gray-600;
+  }
+  
+  .progress-circle {
+    @apply w-16 h-16 rounded-full flex items-center justify-center text-lg font-bold;
+  }
+  
+  .stats-card {
+    @apply glass-card rounded-2xl p-6 text-center hover:shadow-2xl transition-all duration-300;
+  }
+  
+  /* Dark mode specific text colors */
+  .dark .text-gray-800 {
+    @apply text-gray-100;
+  }
+  
+  .dark .text-gray-700 {
+    @apply text-gray-200;
+  }
+  
+  .dark .text-gray-600 {
+    @apply text-gray-300;
+  }
+  
+  .dark .text-gray-500 {
+    @apply text-gray-400;
+  }
+  
+  /* Dark mode form elements */
+  .dark .bg-white {
+    @apply bg-gray-800;
+  }
+  
+  .dark .bg-gray-50 {
+    @apply bg-gray-700;
+  }
+  
+  .dark .bg-gray-100 {
+    @apply bg-gray-600;
+  }
+  
+  .dark .bg-gray-200 {
+    @apply bg-gray-600;
+  }
+  
+  .dark .border-gray-200 {
+    @apply border-gray-600;
+  }
+  
+  .dark .border-gray-300 {
+    @apply border-gray-600;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+.dark ::-webkit-scrollbar-track {
+  @apply bg-gray-700;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gradient-to-b from-blue-400 to-purple-400 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply from-blue-500 to-purple-500;
+}
+
+/* Dark mode transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
