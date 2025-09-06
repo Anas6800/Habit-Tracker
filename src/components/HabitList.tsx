@@ -48,13 +48,13 @@ export default function HabitList({ habits, onHabitUpdated, onHabitDeleted }: Ha
   if (habits.length === 0) {
     return (
       <div className="text-center py-12">
-        <div className="text-gray-400 mb-4">
+        <div className="text-gray-400 dark:text-gray-500 mb-4">
           <svg className="mx-auto h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
           </svg>
         </div>
-        <h3 className="text-lg font-medium text-gray-900 mb-2">No habits yet</h3>
-        <p className="text-gray-500">Start building healthy habits by adding your first one!</p>
+        <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100 mb-2">No habits yet</h3>
+        <p className="text-gray-500 dark:text-gray-400">Start building healthy habits by adding your first one!</p>
       </div>
     );
   }
@@ -64,7 +64,7 @@ export default function HabitList({ habits, onHabitUpdated, onHabitDeleted }: Ha
       {habits.map((habit) => (
         <div
           key={habit.id}
-          className="bg-white rounded-lg shadow-sm border border-gray-200 p-4 hover:shadow-md transition-shadow"
+          className="bg-white dark:bg-gray-800 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700 p-4 hover:shadow-md transition-shadow"
         >
           <div className="flex items-start justify-between">
             <div className="flex items-start space-x-3 flex-1">
@@ -78,18 +78,18 @@ export default function HabitList({ habits, onHabitUpdated, onHabitDeleted }: Ha
                     type="text"
                     value={editingHabit.name}
                     onChange={(e) => setEditingHabit({ ...editingHabit, name: e.target.value })}
-                    className="w-full text-lg font-medium text-gray-900 border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full text-lg font-medium text-gray-900 dark:text-gray-100 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     autoFocus
                   />
                 ) : (
-                  <h3 className="text-lg font-medium text-gray-900">{habit.name}</h3>
+                  <h3 className="text-lg font-medium text-gray-900 dark:text-gray-100">{habit.name}</h3>
                 )}
                 
                 {habit.description && (
-                  <p className="text-gray-600 mt-1">{habit.description}</p>
+                  <p className="text-gray-600 dark:text-gray-400 mt-1">{habit.description}</p>
                 )}
                 
-                <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500">
+                <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500 dark:text-gray-400">
                   <span className="capitalize">{habit.frequency}</span>
                   <span>Started {new Date(habit.startDate).toLocaleDateString()}</span>
                 </div>
@@ -101,7 +101,7 @@ export default function HabitList({ habits, onHabitUpdated, onHabitDeleted }: Ha
                 <>
                   <button
                     onClick={() => handleEdit(editingHabit)}
-                    className="text-green-600 hover:text-green-800 p-1"
+                    className="text-green-600 dark:text-green-400 hover:text-green-800 dark:hover:text-green-300 p-1"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -109,7 +109,7 @@ export default function HabitList({ habits, onHabitUpdated, onHabitDeleted }: Ha
                   </button>
                   <button
                     onClick={() => setEditingHabit(null)}
-                    className="text-gray-600 hover:text-gray-800 p-1"
+                    className="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-300 p-1"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -120,7 +120,7 @@ export default function HabitList({ habits, onHabitUpdated, onHabitDeleted }: Ha
                 <>
                   <button
                     onClick={() => setEditingHabit(habit)}
-                    className="text-indigo-600 hover:text-indigo-800 p-1"
+                    className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 p-1"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -129,7 +129,7 @@ export default function HabitList({ habits, onHabitUpdated, onHabitDeleted }: Ha
                   <button
                     onClick={() => handleDelete(habit.id)}
                     disabled={deletingHabit === habit.id}
-                    className="text-red-600 hover:text-red-800 p-1 disabled:opacity-50"
+                    className="text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 p-1 disabled:opacity-50"
                   >
                     {deletingHabit === habit.id ? (
                       <svg className="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
