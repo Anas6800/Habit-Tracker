@@ -4,13 +4,13 @@ import { initializeFirestore } from 'firebase/firestore';
 
 // Firebase configuration for habit-tracker-dashboard-f5db1
 const firebaseConfig = {
-  apiKey: "AIzaSyAslal9FHq5_qnbvDlxjnNvjY2nsW7msso",
-  authDomain: "habit-tracker-dashboard-f5db1.firebaseapp.com",
-  projectId: "habit-tracker-dashboard-f5db1",
-  storageBucket: "habit-tracker-dashboard-f5db1.firebasestorage.app",
-  messagingSenderId: "418212513010",
-  appId: "1:418212513010:web:a48e53d5021da7185b3c6b",
-  measurementId: "G-WGN2L0BQ19"
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: "",
+  measurementId: ""
 };
 
 // Initialize Firebase
